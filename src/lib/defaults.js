@@ -7,7 +7,7 @@ export const DEFAULT_SETTINGS = {
   ...PAGE_SEO_TEXT,
   city: "Multan",
   region: "Punjab",
-  areaServed: ["Multan", "Bahawalpur", "Khanewal", "Vehari", "Muzaffargarh", "Dera Ghazi Khan", "Pakistan"],
+  areaServed: ["Pakistan"],
   siteUrl: "https://skillschool.pk",
   ogImage: "",
   favicon: "",

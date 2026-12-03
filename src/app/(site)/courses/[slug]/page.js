@@ -79,7 +79,8 @@ export default async function CoursePage({ params }) {
               <Link href="/courses" className="link-u">Programs</Link>
               {c.category && <><span>/</span><Link href={`/courses?category=${c.category.slug}`} className="link-u">{c.category.name}</Link></>}
             </nav>
-            <h1 className="display-page mt-6">{c.title}</h1>
+            {c.focusKeyword && <p className="mt-6 text-[15px] font-semibold text-brand-700 capitalize">{c.focusKeyword}</p>}
+            <h1 className={c.focusKeyword ? "display-page mt-2" : "display-page mt-6"}>{c.title}</h1>
             {c.subtitle && <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ink/75">{c.subtitle}</p>}
 
             {facts.length > 0 && (

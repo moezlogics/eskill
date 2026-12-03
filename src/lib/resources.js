@@ -63,7 +63,7 @@ const COURSE_FIELDS = [
   { name: "seoTitle", label: "SEO title", full: true, help: "Leave empty to use the normal title. Ideal: 50–60 characters" },
   { name: "seoDescription", label: "SEO description", type: "textarea", rows: 2, full: true, help: "Ideal: 140–160 characters" },
   { name: "ogImage", label: "Share image (WhatsApp / Facebook preview)", type: "image" },
-  { name: "focusKeyword", label: "Focus keyword", help: "Main search phrase this page targets, e.g. SEO course in Multan" },
+  { name: "focusKeyword", label: "Focus keyword", help: "Main search phrase this page targets, e.g. SEO course in Pakistan" },
   { name: "keywords", label: "Related keywords (one per line)", type: "lines" },
   { name: "seoContent", label: "SEO content block", type: "textarea", rows: 10, full: true, help: "Long-form section shown on the program page. ## heading, - bullet, **bold**" },
 ];

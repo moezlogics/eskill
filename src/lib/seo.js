@@ -2,6 +2,8 @@ import { getSettings } from "./data";
 
 const clip = (s = "", n = 160) => { const t = String(s).replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 
+const cap = (t = "") => String(t).replace(/\b\w/g, (c) => c.toUpperCase());
+
 function build({ title, description, image, path, absolute = false, type = "website", keywords }) {
   const images = image ? [image] : [];
   return {
@@ -30,7 +32,7 @@ export async function pageMeta(key, path, fallbackTitle) {
 export async function entityMeta(item, path, { title, description, image, type } = {}) {
   const s = await getSettings();
   return build({
-    title: item.seoTitle || title || item.title,
+    title: item.seoTitle || (item.focusKeyword ? `${cap(item.focusKeyword)} | ${title || item.title}` : title || item.title),
     absolute: !!item.seoTitle,
     description: clip(item.seoDescription || description || s.seoDescription),
     image: item.ogImage || image || s.ogImage,

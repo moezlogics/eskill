@@ -31,9 +31,13 @@ async function main() {
   const s = (await db.collection("settings").findOne({ key: "site" })) || {};
   const set = {};
   for (const [k, v] of Object.entries({ ...PAGE_SEO, ...PAGE_SEO_TEXT, city: "Multan", region: "Punjab" })) if (v && (FORCE || empty(s[k]))) set[k] = v;
-  if (empty(s.areaServed)) set.areaServed = ["Multan", "Bahawalpur", "Khanewal", "Vehari", "Muzaffargarh", "Dera Ghazi Khan", "Pakistan"];
+  if (FORCE || empty(s.areaServed)) set.areaServed = ["Pakistan"];
   if (Object.keys(set).length) await db.collection("settings").updateOne({ key: "site" }, { $set: set }, { upsert: true });
   console.log(`[ok] ${Object.keys(set).length} page SEO settings filled`);
+
+  // Rename the old Multan-focused post if it exists
+  const old = EXTRA_POSTS.find((x) => x.slug === "how-to-choose-a-digital-marketing-course");
+  if (old) await db.collection("posts").updateOne({ slug: "digital-marketing-course-in-multan" }, { $set: { ...old, updatedAt: new Date() } });
 
   // New blog posts
   let p = 0;
