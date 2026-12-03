@@ -6,6 +6,8 @@ import { getSettings } from "@/lib/data";
 import { getSession } from "@/lib/auth";
 import { Category, Course } from "@/models";
 import { plain } from "@/lib/utils";
+import { JsonLd } from "@/components/site/ui";
+import { organization, website } from "@/lib/schema";
 
 export default async function SiteLayout({ children }) {
   await connectDB();
@@ -26,6 +28,7 @@ export default async function SiteLayout({ children }) {
   return (
     <>
       <Header site={site} user={session ? { name: session.name, role: session.role } : null} categories={categories} />
+      <JsonLd data={[organization(settings), website(settings)]} />
       <main>{children}</main>
       <Footer site={settings} categories={categories} />
       {wa && (

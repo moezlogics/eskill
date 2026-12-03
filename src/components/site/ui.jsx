@@ -154,12 +154,15 @@ export function Faqs({ items = [] }) {
 }
 
 /* Simple text renderer: "## heading", "- bullet", blank line = new paragraph */
+const inline = (t) => String(t).split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+  part.startsWith("**") && part.endsWith("**") ? <strong key={i} className="font-semibold text-ink">{part.slice(2, -2)}</strong> : part);
+
 export function Prose({ text = "", className = "" }) {
   const out = [];
   let para = [];
   let list = null;
-  const flushPara = () => { if (para.length) { out.push(<p key={out.length}>{para.join(" ")}</p>); para = []; } };
-  const flushList = () => { if (list) { out.push(<ul key={out.length}>{list.map((li, i) => <li key={i}>{li}</li>)}</ul>); list = null; } };
+  const flushPara = () => { if (para.length) { out.push(<p key={out.length}>{inline(para.join(" "))}</p>); para = []; } };
+  const flushList = () => { if (list) { out.push(<ul key={out.length}>{list.map((li, i) => <li key={i}>{inline(li)}</li>)}</ul>); list = null; } };
 
   for (const raw of String(text || "").split("\n")) {
     const line = raw.trim();
@@ -419,5 +422,24 @@ export function PhotoOr({ src, alt = "", className = "", title, lines = [] }) {
         )}
       </div>
     </div>
+  );
+}
+
+/* JSON-LD structured data (pass one object or an array) */
+export function JsonLd({ data }) {
+  const list = (Array.isArray(data) ? data : [data]).filter(Boolean);
+  if (!list.length) return null;
+  return list.map((d, i) => (
+    <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d).replace(/</g, "\\u003c") }} />
+  ));
+}
+
+/* Long-form SEO text block from Settings → SEO & tracking */
+export function SeoText({ text }) {
+  if (!text || !String(text).trim()) return null;
+  return (
+    <section className="section border-t border-line">
+      <div className="container-x max-w-4xl"><Prose text={text} /></div>
+    </section>
   );
 }

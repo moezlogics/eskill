@@ -1,7 +1,13 @@
 import { SECTION_DEFAULTS } from "./content.js";
+import { PAGE_SEO, PAGE_SEO_TEXT } from "./seo-content.js";
 
 export const DEFAULT_SETTINGS = {
   ...SECTION_DEFAULTS,
+  ...PAGE_SEO,
+  ...PAGE_SEO_TEXT,
+  city: "Multan",
+  region: "Punjab",
+  areaServed: ["Multan", "Bahawalpur", "Khanewal", "Vehari", "Muzaffargarh", "Dera Ghazi Khan", "Pakistan"],
   siteUrl: "https://skillschool.pk",
   ogImage: "",
   favicon: "",

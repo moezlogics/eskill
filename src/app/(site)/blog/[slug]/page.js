@@ -6,6 +6,9 @@ import { Post } from "@/models";
 import { plain, fmtDate } from "@/lib/utils";
 import { Prose, PostCard } from "@/components/site/ui";
 import { entityMeta } from "@/lib/seo";
+import { getSettings } from "@/lib/data";
+import { JsonLd } from "@/components/site/ui";
+import { article, breadcrumbs } from "@/lib/schema";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -19,10 +22,12 @@ export default async function PostPage({ params }) {
   await connectDB();
   const p = plain(await Post.findOne({ slug, published: true }).lean());
   if (!p) notFound();
+  const s = await getSettings();
   const more = plain(await Post.find({ published: true, _id: { $ne: p._id } }).sort({ createdAt: -1 }).limit(3).select("-content").lean());
 
   return (
     <article>
+      <JsonLd data={[article(s, p), breadcrumbs(s, [["Blog", "/blog"], [p.title, `/blog/${p.slug}`]])]} />
       <header className="container-x max-w-4xl pt-14 pb-10 sm:pt-20">
         <Link href="/blog" className="link-u inline-flex items-center gap-2 text-[15px] font-semibold"><ArrowLeft size={16} />All articles</Link>
         <h1 className="display-page mt-8">{p.title}</h1>

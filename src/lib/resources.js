@@ -63,6 +63,9 @@ const COURSE_FIELDS = [
   { name: "seoTitle", label: "SEO title", full: true, help: "Leave empty to use the normal title. Ideal: 50–60 characters" },
   { name: "seoDescription", label: "SEO description", type: "textarea", rows: 2, full: true, help: "Ideal: 140–160 characters" },
   { name: "ogImage", label: "Share image (WhatsApp / Facebook preview)", type: "image" },
+  { name: "focusKeyword", label: "Focus keyword", help: "Main search phrase this page targets, e.g. SEO course in Multan" },
+  { name: "keywords", label: "Related keywords (one per line)", type: "lines" },
+  { name: "seoContent", label: "SEO content block", type: "textarea", rows: 10, full: true, help: "Long-form section shown on the program page. ## heading, - bullet, **bold**" },
 ];
 
 export const RESOURCES = {
@@ -258,11 +261,15 @@ export const SETTINGS_FIELDS = [
   { name: "ogImage", label: "Default share image (1200×630)", type: "image" },
   { name: "googleVerification", label: "Google Search Console verification code", help: "Only the content value of the meta tag" },
   { name: "ga4Id", label: "Google Analytics 4 ID", help: "e.g. G-XXXXXXX" },
+  H("Location (local SEO)"),
+  { name: "city", label: "Campus city" }, { name: "region", label: "Province / region" },
+  { name: "areaServed", label: "Areas served (one per line)", type: "lines", help: "Used in structured data" },
   ...SEO_PAGES.flatMap(([key, label]) => [
     H(`SEO · ${label}`),
     { name: `seo_${key}_title`, label: "SEO title", full: true, help: "Leave empty to use the default" },
     { name: `seo_${key}_description`, label: "SEO description", type: "textarea", rows: 2, full: true },
     { name: `seo_${key}_image`, label: "Share image", type: "image" },
+    { name: `seoText_${key}`, label: "SEO content block (bottom of page)", type: "textarea", rows: 8, full: true, help: "Optional long-form text. ## heading, - bullet, **bold**" },
   ]),
 
   T("Online (later)"),

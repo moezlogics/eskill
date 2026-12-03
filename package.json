@@ -10,7 +10,8 @@
     "build": "node scripts/seed.mjs --soft && next build",
     "start": "next start",
     "seed": "node scripts/seed.mjs",
-    "rebrand": "node scripts/rebrand.mjs"
+    "rebrand": "node scripts/rebrand.mjs",
+    "seo-update": "node scripts/seo-update.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

@@ -7,6 +7,8 @@ import { plain, fmtDate, cn } from "@/lib/utils";
 import { Kicker, TitleMark, Faqs } from "@/components/site/ui";
 import { sec } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd, SeoText } from "@/components/site/ui";
+import { breadcrumbs, webPage, faqPage } from "@/lib/schema";
 import { LeadForm } from "@/components/site/client";
 
 export const generateMetadata = () => pageMeta("admissions", "/admissions", "Admissions");
@@ -29,6 +31,7 @@ export default async function AdmissionsPage() {
 
   return (
     <>
+      <JsonLd data={[webPage(s, "WebPage", "Admissions", "/admissions", s.seo_admissions_description), breadcrumbs(s, [["Admissions", "/admissions"]]), faqPage(faqs)]} />
       <section className="border-b border-line">
         <div className="container-x pt-16 pb-14 sm:pt-24 sm:pb-20">
           <Kicker>{S("admissions_hero").kicker}</Kicker>
@@ -150,6 +153,7 @@ export default async function AdmissionsPage() {
           </div>
         </section>
       )}
+      <SeoText text={s.seoText_admissions} />
     </>
   );
 }

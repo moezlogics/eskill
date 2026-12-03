@@ -39,7 +39,7 @@ export const Course = model("Course", new Schema({
   thumbnail: String, previewVideo: String,
   price: { type: Number, default: 0 }, salePrice: { type: Number, default: 0 },
   level: String, mode: String, language: String, duration: String, liveHours: String, projectsCount: String,
-  schedule: String, classSize: String, intro: String, coverLabel: String, seoTitle: String, seoDescription: String, ogImage: String,
+  schedule: String, classSize: String, intro: String, coverLabel: String, seoTitle: String, seoDescription: String, ogImage: String, focusKeyword: String, keywords: [String], seoContent: String,
   whoFor: [String], careerPaths: [String],
   differentiators: [{ title: String, text: String }],
   rating: { type: Number, default: 0 }, reviewsCount: { type: Number, default: 0 }, studentsCount: { type: Number, default: 0 },

@@ -3,7 +3,9 @@ import { connectDB } from "@/lib/db";
 import { Course, Category } from "@/models";
 import { plain, cn, escapeRegex } from "@/lib/utils";
 import CourseCard from "@/components/site/CourseCard";
-import { Kicker, Mark, EmptyState } from "@/components/site/ui";
+import { Kicker, Mark, EmptyState, JsonLd, SeoText } from "@/components/site/ui";
+import { getSettings } from "@/lib/data";
+import { courseList, breadcrumbs } from "@/lib/schema";
 
 import { pageMeta } from "@/lib/seo";
 
@@ -37,10 +39,12 @@ export default async function CoursesPage({ searchParams }) {
     return str ? `/courses?${str}` : "/courses";
   };
   const hasFilters = sp.q || sp.level || sp.mode || sp.category;
+  const s = await getSettings();
   const tab = (on) => cn("shrink-0 border-b-2 pb-4 text-[17px] font-semibold transition", on ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink");
 
   return (
     <>
+      <JsonLd data={[courseList(s, courses), breadcrumbs(s, [["Programs", "/courses"]])]} />
       <section className="border-b border-line">
         <div className="container-x pt-14 sm:pt-20">
           <Kicker>{courses.length} program{courses.length === 1 ? "" : "s"} available</Kicker>
@@ -106,6 +110,7 @@ export default async function CoursesPage({ searchParams }) {
           )}
         </div>
       </section>
+      {!hasFilters && <SeoText text={s.seoText_courses} />}
     </>
   );
 }

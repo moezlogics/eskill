@@ -6,7 +6,8 @@ import { getSession } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { Course, Testimonial } from "@/models";
 import { plain, cn, fmtDate, toEmbed } from "@/lib/utils";
-import { Prose, Faqs, MentorCard, TestimonialCard, ProgramCover, Kicker } from "@/components/site/ui";
+import { Prose, Faqs, MentorCard, TestimonialCard, ProgramCover, Kicker, JsonLd } from "@/components/site/ui";
+import { course as courseLd, breadcrumbs, faqPage } from "@/lib/schema";
 import CourseCard, { nextBatchOf } from "@/components/site/CourseCard";
 import { LeadForm } from "@/components/site/client";
 import { sec } from "@/lib/content";
@@ -52,13 +53,6 @@ export default async function CoursePage({ params }) {
   const topics = sections.reduce((n, sec) => n + (sec.lessons?.length || 0), 0);
   const nb = nextBatchOf(c);
   const wa = String(s.whatsapp || "").replace(/\D/g, "");
-  const site = (s.siteUrl || "").replace(/\/$/, "");
-  const jsonLd = {
-    "@context": "https://schema.org", "@type": "Course", name: c.title, description: c.seoDescription || c.subtitle || c.intro,
-    url: site ? `${site}/courses/${c.slug}` : undefined,
-    provider: { "@type": "EducationalOrganization", name: s.siteName, url: site || undefined },
-    hasCourseInstance: (c.batches || []).filter((b) => b.startDate).map((b) => ({ "@type": "CourseInstance", courseMode: "Onsite", startDate: String(b.startDate).slice(0, 10), location: s.address ? { "@type": "Place", name: s.siteName, address: s.address } : undefined })),
-  };
 
   const facts = [
     ["Duration", c.duration], ["Schedule", c.schedule], ["Class hours", c.liveHours],
@@ -76,7 +70,7 @@ export default async function CoursePage({ params }) {
 
   return (
     <div className="pb-24 lg:pb-0">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={[courseLd(s, c), breadcrumbs(s, [["Programs", "/courses"], ...(c.category ? [[c.category.name, `/courses?category=${c.category.slug}`]] : []), [c.title, `/courses/${c.slug}`]]), faqPage(c.faqs)]} />
       {/* HERO */}
       <section className="border-b border-line">
         <div className="container-x grid gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-20">
@@ -323,6 +317,12 @@ export default async function CoursePage({ params }) {
             <Block id="reviews" n={num()} title="Student stories">
               <div className="grid gap-5 md:grid-cols-2">{reviews.map((t) => <TestimonialCard key={t._id} t={t} />)}</div>
             </Block>
+          )}
+
+          {c.seoContent && (
+            <section id="learn" className="scroll-mt-40 rounded-[24px] border border-line bg-white p-7 sm:p-10">
+              <Prose text={c.seoContent} />
+            </section>
           )}
 
           {c.faqs?.length > 0 && (

@@ -6,6 +6,8 @@ import { Instructor, Testimonial } from "@/models";
 import { plain } from "@/lib/utils";
 import { sec } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd, SeoText } from "@/components/site/ui";
+import { breadcrumbs, webPage, faqPage } from "@/lib/schema";
 import { TitleMark, Kicker, Mark, PhotoOr, Prose, StatsBand, SectionHead, MentorCard, TestimonialCard } from "@/components/site/ui";
 
 export const generateMetadata = () => pageMeta("about", "/about", "About us");
@@ -22,6 +24,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd data={[webPage(s, "AboutPage", "About", "/about", s.seo_about_description), breadcrumbs(s, [["About", "/about"]])]} />
       <section className="border-b border-line">
         <div className="container-x pt-16 pb-14 sm:pt-24 sm:pb-20">
           <Kicker>About {s.siteName}</Kicker>
@@ -140,6 +143,7 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+      <SeoText text={s.seoText_about} />
     </>
   );
 }

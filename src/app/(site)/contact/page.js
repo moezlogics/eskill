@@ -6,6 +6,8 @@ import { plain } from "@/lib/utils";
 import { Kicker, TitleMark } from "@/components/site/ui";
 import { sec } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd, SeoText } from "@/components/site/ui";
+import { breadcrumbs, webPage, faqPage } from "@/lib/schema";
 import { LeadForm } from "@/components/site/client";
 
 export const generateMetadata = () => pageMeta("contact", "/contact", "Contact us");
@@ -25,6 +27,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <JsonLd data={[webPage(s, "ContactPage", "Contact", "/contact", s.seo_contact_description), breadcrumbs(s, [["Contact", "/contact"]])]} />
       <section className="border-b border-line">
         <div className="container-x pt-16 pb-14 sm:pt-24 sm:pb-20">
           <Kicker>{S("contact_hero").kicker}</Kicker>
@@ -64,6 +67,7 @@ export default async function ContactPage() {
           </div>
         </div>
       </section>
+      <SeoText text={s.seoText_contact} />
     </>
   );
 }

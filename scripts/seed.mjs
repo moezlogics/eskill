@@ -8,6 +8,7 @@ import bcrypt from "bcryptjs";
 import * as M from "../src/models/index.js";
 import { DEFAULT_SETTINGS } from "../src/lib/defaults.js";
 import { TRACKS, PROGRAMS, GENERAL_FAQS, POSTS, FIRST_BATCHES } from "./programs.mjs";
+import { PROGRAM_SEO, EXTRA_POSTS } from "../src/lib/seo-content.js";
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/[\s-]+/g, "-");
 const inDays = (d) => { const x = new Date(); x.setUTCHours(0, 0, 0, 0); x.setUTCDate(x.getUTCDate() + d); return x; };
@@ -46,8 +47,9 @@ async function main() {
   const cats = await M.Category.insertMany(TRACKS.map((t, i) => ({ ...t, slug: slug(t.name), order: i })));
   const catId = (name) => cats.find((c) => c.name === name)._id;
 
-  await M.Course.insertMany(PROGRAMS.map((p, i) => ({
-    title: p.title, slug: slug(p.title.replace(/—.*$/, "")), subtitle: p.subtitle, intro: p.intro, description: p.description,
+  await M.Course.insertMany(PROGRAMS.map((p, i) => { const sl = slug(p.title.replace(/—.*$/, "")); const seo = PROGRAM_SEO[sl] || {}; return {
+    focusKeyword: seo.focusKeyword, keywords: seo.keywords, seoTitle: seo.seoTitle, seoDescription: seo.seoDescription, seoContent: seo.seoContent,
+    title: p.title, slug: sl, subtitle: p.subtitle, intro: p.intro, description: p.description,
     category: catId(p.track), coverLabel: p.coverLabel, thumbnail: "",
     mode: "On-Campus", language: "Urdu / English",
     duration: p.duration, schedule: p.schedule, liveHours: p.liveHours, classSize: p.classSize, level: p.level, projectsCount: p.projectsCount,
@@ -56,13 +58,13 @@ async function main() {
     highlights: p.highlights, requirements: p.requirements, careerPaths: p.careerPaths,
     tools: p.tools.map((name) => ({ name })),
     projects: p.projects.map(([title, description]) => ({ title, description })),
-    faqs: p.faqs.map(([question, answer]) => ({ question, answer })),
+    faqs: [...p.faqs, ...(seo.faqs || [])].map(([question, answer]) => ({ question, answer })),
     batches: FIRST_BATCHES.map((b) => ({ ...b, seatsLeft: capacity(p.classSize) })),
     sections: p.modules.map((m) => ({ title: m.title, weeks: m.weeks, summary: m.summary, lessons: m.topics.map((t) => ({ title: t, type: "text" })) })),
-  })));
+  }; }));
 
   await M.Faq.insertMany(GENERAL_FAQS.map(([question, answer], i) => ({ question, answer, order: i + 1 })));
-  await M.Post.insertMany(POSTS.map((p) => ({ ...p, author: "Skill School Team", published: true })));
+  await M.Post.insertMany([...POSTS, ...EXTRA_POSTS].map((p) => ({ ...p, author: "Skill School Team", published: true })));
 
   await M.Page.insertMany([
     ["Privacy Policy", "privacy-policy"],

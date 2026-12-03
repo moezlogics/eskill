@@ -29,7 +29,7 @@ export default async function RootLayout({ children }) {
   const s = await getSettings().catch(() => null);
   const ga = /^G-[A-Z0-9]+$/i.test(s?.ga4Id || "") ? s.ga4Id : "";
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en-PK" className={`${sans.variable} ${serif.variable}`}>
       <body className="font-sans" suppressHydrationWarning>
         {children}
         {ga && (

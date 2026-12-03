@@ -2,11 +2,12 @@ import { getSettings } from "./data";
 
 const clip = (s = "", n = 160) => { const t = String(s).replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 
-function build({ title, description, image, path, absolute = false, type = "website" }) {
+function build({ title, description, image, path, absolute = false, type = "website", keywords }) {
   const images = image ? [image] : [];
   return {
     title: absolute ? { absolute: title } : title,
     description,
+    keywords: keywords?.length ? keywords : undefined,
     alternates: path ? { canonical: path } : undefined,
     openGraph: { title, description, images, type, url: path },
     twitter: { card: images.length ? "summary_large_image" : "summary", title, description, images },
@@ -34,5 +35,6 @@ export async function entityMeta(item, path, { title, description, image, type }
     description: clip(item.seoDescription || description || s.seoDescription),
     image: item.ogImage || image || s.ogImage,
     path, type,
+    keywords: [item.focusKeyword, ...(item.keywords || []), ...(item.tags || [])].filter(Boolean),
   });
 }

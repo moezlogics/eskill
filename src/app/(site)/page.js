@@ -7,7 +7,8 @@ import { plain, fmtDate, cn } from "@/lib/utils";
 import CourseCard from "@/components/site/CourseCard";
 import { sec } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
-import { SectionHead, TitleMark, Kicker, Mark, HandArrow, Avatar, Faqs, MentorCard, TestimonialCard, EventCard, PostCard, HeroBoard, PhotoOr } from "@/components/site/ui";
+import { faqPage } from "@/lib/schema";
+import { SectionHead, SeoText, JsonLd, TitleMark, Kicker, Mark, HandArrow, Avatar, Faqs, MentorCard, TestimonialCard, EventCard, PostCard, HeroBoard, PhotoOr } from "@/components/site/ui";
 import { LeadForm } from "@/components/site/client";
 
 export const generateMetadata = () => pageMeta("home", "/");
@@ -41,18 +42,11 @@ export default async function HomePage() {
   const howSteps = s.howSteps || [];
   const ticker = courses.map((c) => c.title);
   const S = (k) => sec(s, k, courses.length);
-  const site = (s.siteUrl || "").replace(/\/$/, "");
-  const orgLd = {
-    "@context": "https://schema.org", "@type": "EducationalOrganization", name: s.siteName, description: s.seoDescription || s.tagline,
-    url: site || undefined, logo: s.logo ? (site + s.logo) : undefined, telephone: s.phone || undefined, email: s.email || undefined,
-    address: s.address ? { "@type": "PostalAddress", streetAddress: s.address, addressCountry: "PK" } : undefined,
-    sameAs: [s.facebook, s.instagram, s.youtube, s.linkedin, s.tiktok].filter(Boolean),
-  };
   const SH = (k, extra = {}) => ({ kicker: S(k).kicker, title: <TitleMark t={S(k)} color={extra.color} />, text: S(k).text || undefined });
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={faqPage(faqs)} />
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="container-x grid gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-24 lg:pb-28">
@@ -360,6 +354,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <SeoText text={s.seoText_home} />
 
       {/* FAQ */}
       {faqs.length > 0 && (

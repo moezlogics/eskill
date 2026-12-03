@@ -5,11 +5,15 @@ import { PageHero, EventCard, EmptyState } from "@/components/site/ui";
 import { LeadForm } from "@/components/site/client";
 
 import { pageMeta } from "@/lib/seo";
+import { getSettings } from "@/lib/data";
+import { JsonLd, SeoText } from "@/components/site/ui";
+import { breadcrumbs, event as eventLd } from "@/lib/schema";
 
 export const generateMetadata = () => pageMeta("events", "/events", "Workshops & seminars");
 
 export default async function EventsPage() {
   await connectDB();
+  const s = await getSettings();
   const today = new Date(new Date().toDateString());
   const [upcoming, past] = await Promise.all([
     Event.find({ published: true, date: { $gte: today } }).sort({ date: 1 }).lean(),
@@ -18,6 +22,7 @@ export default async function EventsPage() {
 
   return (
     <>
+      <JsonLd data={[breadcrumbs(s, [["Workshops", "/events"]]), ...upcoming.map((e) => eventLd(s, e))]} />
       <PageHero eyebrow="Workshops" title="Free workshops & seminars on campus" text="Short, practical sessions on SEO, AI and marketing — the easiest way to meet our trainers and see how we teach." />
       <section className="section">
         <div className="container-x">
@@ -40,6 +45,7 @@ export default async function EventsPage() {
           )}
         </div>
       </section>
+      <SeoText text={s.seoText_events} />
     </>
   );
 }
