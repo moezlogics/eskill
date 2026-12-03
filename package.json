@@ -11,7 +11,8 @@
     "start": "next start",
     "seed": "node scripts/seed.mjs",
     "rebrand": "node scripts/rebrand.mjs",
-    "seo-update": "node scripts/seo-update.mjs"
+    "seo-update": "node scripts/seo-update.mjs",
+    "set-admin": "node scripts/set-admin.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
